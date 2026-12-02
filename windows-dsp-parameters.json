@@ -1,0 +1,1413 @@
+{
+ "_about": "Windows DSP parameters of Dell XPS 15 9520 (SUBSYS_10280B19), extracted read-only via SSH on 2026-12-02. evidence: static = from driver package, live = read from running system registry, experimental = cross-checked by computation, hypothesis = interpretation not yet confirmed.",
+ "device": {
+  "codec": "Realtek ALC289",
+  "instance": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0289&SUBSYS_10280B19&REV_1000\\5&563407d&0&0001",
+  "speaker_endpoint": "{0a1c0583-5025-4764-bc2e-c79dc5c382c8}",
+  "mix_format": "48000 Hz, 2 ch, float32",
+  "volume_scalar_at_capture": 0.44,
+  "evidence": "live"
+ },
+ "maxxaudio_mfx": {
+  "source": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{0a1c0583-5025-4764-bc2e-c79dc5c382c8}\\FxProperties group {00030000-5faf-49c5-9442-c1c12e2d7519} (config name KabylakeMa11Mfx)",
+  "evidence": "live; names via tools/maap_id_map.py from MaxxAudioRender64.dll (static)",
+  "peq_main": [
+   {
+    "band": "BAND1",
+    "active": true,
+    "type_code": 4,
+    "type": "high_pass",
+    "freq_hz": 44.0,
+    "gain_db": 0.0,
+    "q": 0.4
+   },
+   {
+    "band": "BAND2",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 66.0,
+    "gain_db": -7.1,
+    "q": 3.0
+   },
+   {
+    "band": "BAND3",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 121.0,
+    "gain_db": 4.379,
+    "q": 0.42
+   },
+   {
+    "band": "BAND4",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 256.0,
+    "gain_db": 0.5,
+    "q": 3.0
+   },
+   {
+    "band": "BAND5",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 212.0,
+    "gain_db": -5.7,
+    "q": 3.0
+   },
+   {
+    "band": "BAND6",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 640.0,
+    "gain_db": 1.7,
+    "q": 3.0
+   },
+   {
+    "band": "BAND7",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 745.0,
+    "gain_db": 0.9,
+    "q": 0.4
+   },
+   {
+    "band": "BAND8",
+    "active": false,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 121.0,
+    "gain_db": 4.379,
+    "q": 0.42
+   },
+   {
+    "band": "BAND9",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 8192.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "BAND10",
+    "active": true,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 16384.0,
+    "gain_db": 0.0,
+    "q": 0.7071
+   }
+  ],
+  "peq2": [
+   {
+    "band": "PEQ2_BAND1",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 32.0,
+    "gain_db": 0.0,
+    "q": 0.4
+   },
+   {
+    "band": "PEQ2_BAND2",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 64.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND3",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 128.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND4",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 256.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND5",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 512.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND6",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 1024.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND7",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 2048.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND8",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 4096.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND9",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 8192.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ2_BAND10",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 16384.0,
+    "gain_db": 0.0,
+    "q": 0.7071
+   }
+  ],
+  "peq3": [
+   {
+    "band": "PEQ3_BAND1",
+    "active": false,
+    "type_code": 1,
+    "type": "unknown",
+    "freq_hz": 456.0,
+    "gain_db": 0.0,
+    "q": 0.4
+   },
+   {
+    "band": "PEQ3_BAND2",
+    "active": false,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 1500.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ3_BAND3",
+    "active": false,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 1004.0,
+    "gain_db": 3.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ3_BAND4",
+    "active": true,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 10932.0,
+    "gain_db": 4.055,
+    "q": 1.4142
+   },
+   {
+    "band": "PEQ3_BAND5",
+    "active": true,
+    "type_code": 4,
+    "type": "high_pass",
+    "freq_hz": 25.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ3_BAND6",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 160.0,
+    "gain_db": 6.0,
+    "q": 4.0
+   },
+   {
+    "band": "PEQ3_BAND7",
+    "active": false,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 2048.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ3_BAND8",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 835.0,
+    "gain_db": -4.1,
+    "q": 0.4
+   },
+   {
+    "band": "PEQ3_BAND9",
+    "active": false,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 8192.0,
+    "gain_db": 0.0,
+    "q": 3.0
+   },
+   {
+    "band": "PEQ3_BAND10",
+    "active": false,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 16384.0,
+    "gain_db": 0.0,
+    "q": 0.7071
+   }
+  ],
+  "modules": {
+   "MAXX_BASS_EFFECT": 29.0,
+   "MAXX_BASS_FREQUENCY": 62.7999992370605,
+   "MAXX_BASS_ACTIVE": 1.0,
+   "MAXX_HF_EFFECT": 29.0,
+   "MAXX_HF_FREQUENCY": 15242.0,
+   "MAXX_HF_ACTIVE": 1.0,
+   "MAXX_3D_EFFECT": 12.0,
+   "MAXX_3D_SPAN": 1.0,
+   "MAXX_3D_LOW_FREQUENCY": 0.0,
+   "MAXX_3D_ACTIVE": 1.0,
+   "IVOLUME_GAIN": 9.0,
+   "IVOLUME_DYNAMIC": -80.0,
+   "IVOLUME_LOW_LEVEL_GAIN": 18.446067810058594,
+   "IVOLUME_GATE": -140.0,
+   "IVOLUME_A_LEVELER_ACTIVE": 0.0,
+   "IVOLUME_HARDKNEE": 1.0,
+   "IVOLUME_ACTIVE": 1.0,
+   "IVOLUME_A_LEVELER_THRESHOLD": -40.0,
+   "IVOLUME_B_LEVELER_ACTIVE": 0.0,
+   "IVOLUME_B_LEVELER_THRESHOLD": -40.0,
+   "IVOLUME_LEVELER_SELECT": 0.0,
+   "IVOLUME_TRIM_OUTPUT": 0.0,
+   "MAXX_BASS_HIGH_PASS_ACTIVE": 0.0,
+   "MAXX_BASS_HIGH_PASS_FREQ": 20.0,
+   "IVOLUME_RANGE_FACTOR": 1.0,
+   "MAXX_BASS_RANGE_FACTOR": 1.0,
+   "MAXX_HF_RANGE_FACTOR": 1.0,
+   "MAXX_3D_RANGE_FACTOR": 1.0,
+   "MAXX_BASS_ORIGINAL_BASS": 0.0,
+   "CENTER_PAN": 0.0,
+   "CENTER_ACTIVE": 1.0,
+   "CENTER_GAIN_CENTER": 61.0,
+   "CENTER_GAIN_LEFTRIGHT": 67.0,
+   "LEVELER_ACTIVE": 1.0,
+   "LEVELER_CURVE": 2.0,
+   "MAXX_BASS_COMP_INT": 42.0,
+   "MAXX_BASS_CUTOFF_RATIO": 0.46,
+   "MAXX_BASS_INTENSITY_RATIO": 0.5899999737739563,
+   "MAXX_BASS_OUTPUT_LP_RATIO_A": 3.1600000858306885,
+   "MAXX_BASS_OUTPUT_LP_RATIO_B": 11.16,
+   "MAXX_BASS_INPUT_HP_RATIO": 0.180000007152557,
+   "MAXX_BASS_AMOUNT": 1.0,
+   "VOLUME_COMPRESSOR_ACTIVE": 1.0,
+   "VOLUME_COMPRESSOR_RATIO": 4.08,
+   "VOLUME_COMPRESSOR_THRESHOLD": -12.0,
+   "VOLUME_COMPRESSOR_ATTACK": 88.0,
+   "VOLUME_COMPRESSOR_RELEASE": 577.0,
+   "VOLUME_COMPRESSOR_MAKEUP": 0.0,
+   "VOLUME_COMPRESSOR_KNEE": 1.0,
+   "LEVELER_ATTACK": 781.0,
+   "LEVELER_RELEASE": 2001.0,
+   "LEVELER_Q": 2.0,
+   "IVOLUME_CEILING": 0.0,
+   "MULTIBAND_ACTIVE": 1.0,
+   "EXCITER_ACTIVE": 0.0,
+   "EXCITER_DRY_GAIN": 0.0,
+   "EXCITER_WET_GAIN": -14.5,
+   "EXCITER_PRESET": 5.0,
+   "MAXX_BASS_SOLO": 0.0,
+   "MAXX_BASS_WIDEBAND_MODE": 1.0,
+   "LEVELER_MAKEUP": 0.0,
+   "LEVELER_THRESHOLD": -18.0,
+   "LEVELER_MODE": 0.0,
+   "LEVELER_WEIGHT_FRONT": 0.5,
+   "LEVELER_WEIGHT_CENTER": 0.5,
+   "LEVELER_WEIGHT_LFE": 0.5,
+   "LEVELER_WEIGHT_REAR_SIDES": 0.5,
+   "MAXX_BASS_STEREO_MODE": 0.0,
+   "IVOLUME_THERMAL_ATT": 0.001,
+   "IVOLUME_THERMAL_REL": 10.2,
+   "IVOLUME_CUTOFF_EDY_L": 4000.0,
+   "IVOLUME_CUTOFF_EDY_R": 4000.0,
+   "IVOLUME_CUTOFF_LS_L": 4001.8,
+   "IVOLUME_CUTOFF_LS_R": 4000.0,
+   "IVOLUME_CUTOFF_NYQ_PCT": 0.85,
+   "IVOLUME_EX_COMP_THRESHOLD_L": 0.0,
+   "IVOLUME_EX_COMP_THRESHOLD_R": 0.0,
+   "IVOLUME_CREEP_GAIN_L": 0.0,
+   "IVOLUME_CREEP_GAIN_R": 0.0,
+   "IVOLUME_CREEP_CUTOFF_L": 200.0,
+   "IVOLUME_CREEP_CUTOFF_R": 200.0,
+   "IVOLUME_R2A_L": 1.0,
+   "IVOLUME_R2A_R": 1.0,
+   "IVOLUME_PANEL_THERMAL_ON_OFF": 0.0,
+   "IVOLUME_PANEL_TMAX": 45.0,
+   "IVOLUME_TRANSIENT_TIME": 5.0,
+   "IVOLUME_THERMAL_LIMITER_INTERVAL_TOLERANCE": 0.5,
+   "IVOLUME_THERMAL_LIMITER_MAX_GR": -300.0,
+   "IVOLUME_THERMAL_LIMITER_LINK_AMOUNT": -300.0,
+   "IVOLUME_THERMAL_LIMITER_RELEASE_TIME": 0.25,
+   "IVOLUME_PANEL_PMAX_SMOOTH_TIME": 0.0,
+   "IVOLUME_PANEL_XFADE_MARGIN": 1.0,
+   "IVOLUME_PANEL_INITIAL_AMBIENT_TEMP": 25.0,
+   "IVOLUME_PANEL_PMAX_STEADY_STATE_SMOOTH_TIME": 60000.0,
+   "IVOLUME_PANEL_CPU_MARGIN_POWER_THRESH": -60.0,
+   "IVOLUME_PANEL_CPU_MARGIN_TEMPERATURE": 1.5,
+   "IVOLUME_PANEL_FAIL_SAFE_MUTE_THRESH": 0.0,
+   "IVOLUME_PANEL_FAIL_SAFE_UNMUTE_THRESH": 0.0,
+   "MULTITRIM_ACTIVE": 1.0,
+   "LOUDNESS_ACTIVE": 0.0,
+   "LOUDNESS_RANGE": 25.0,
+   "LOUDNESS_RATIO": 1.0,
+   "LOUDNESS_CONFIG": 0.0,
+   "MAXX_3D_CENTER_CTRL_DISABLE": 0.0,
+   "LOUDNESS_CALIB_OFFSET": 0.0,
+   "MAXX_BASS_SMOOTHING_ENABLE": 0.0,
+   "MAXX_3D_SMOOTHING_ENABLE": 0.0,
+   "MULTIBAND_SMOOTHING_ENABLE": 0.0,
+   "VARISLOPE_XOV_SMOOTHING_ENABLE": 0.0,
+   "MAXX_BASS_SMOOTHING_TIME_CONSTANT": 7.0,
+   "MAXX_3D_SMOOTHING_TIME_CONSTANT": 7.0,
+   "MULTIBAND_SMOOTHING_TIME_CONSTANT": 7.0,
+   "VARISLOPE_XOV_SMOOTHING_TIME_CONSTANT": 7.0,
+   "VARISLOPE_XOV_ACTIVE": 1.0,
+   "VARISLOPE_XOV_TILT_BAND0_GAIN": 0.0,
+   "VARISLOPE_XOV_BAND0_ON": 1.0,
+   "VARISLOPE_XOV_BAND0_FREQ": 146.0,
+   "VARISLOPE_XOV_BAND0_TYPE": 2.0,
+   "VARISLOPE_XOV_BAND0_SLOPE": 3.0,
+   "VARISLOPE_XOV_BAND1_ON": 1.0,
+   "VARISLOPE_XOV_BAND1_FREQ": 20.0,
+   "VARISLOPE_XOV_BAND1_TYPE": 4.0,
+   "VARISLOPE_XOV_BAND1_SLOPE": 1.0,
+   "VARISLOPE_XOV_TILT_BAND1_GAIN": 2.7,
+   "VARISLOPE_XOV_TILT_BAND0_Q": 0.71,
+   "VARISLOPE_XOV_TILT_BAND1_Q": 0.71,
+   "VARISLOPE_XOV_BAND2_ON": 0.0,
+   "VARISLOPE_XOV_BAND2_FREQ": 250.0,
+   "VARISLOPE_XOV_BAND2_TYPE": 4.0,
+   "VARISLOPE_XOV_BAND2_SLOPE": 0.0,
+   "VARISLOPE_XOV_BAND3_ON": 1.0,
+   "VARISLOPE_XOV_BAND3_FREQ": 8791.0,
+   "VARISLOPE_XOV_BAND3_TYPE": 4.0,
+   "VARISLOPE_XOV_BAND3_SLOPE": 0.0,
+   "VARISLOPE_XOV_TILT_BAND2_GAIN": 0.0,
+   "VARISLOPE_XOV_TILT_BAND3_GAIN": 0.8,
+   "VARISLOPE_XOV_TILT_BAND2_Q": 0.71,
+   "VARISLOPE_XOV_TILT_BAND3_Q": 0.71,
+   "VARISLOPE_XOV_BAND0_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND1_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND2_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND3_CHANNEL_MODE": 0.0,
+   "LINKLAWS_ACTIVE": 1.0,
+   "MAXX_BASS_INTENSITY_R": 0.0,
+   "MAXX_BASS_AMOUNT_R": 1.0,
+   "MAXX_BASS_FREQ_R": 50.0,
+   "MAXX_BASS_NOISE_GATE_THRESHOLD": -90.0,
+   "MAXX_BASS_NOISE_GATE_FLOOR": -40.0,
+   "FEQ_GROUP0_ACTIVE": 0.0,
+   "FEQ_GROUP1_ACTIVE": 1.0,
+   "VOLUME_COMPRESSOR_MAKEUP_BOOST": 0.0,
+   "LEVELER_MAKEUP_BOOST": 0.0
+  }
+ },
+ "maxxaudio_efx": {
+  "source": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{0a1c0583-5025-4764-bc2e-c79dc5c382c8}\\FxProperties group {00040000-2197-4215-98FB-4B625CC3AA74} (config name KabylakeMa11Efx)",
+  "evidence": "live",
+  "peq_L": [
+   {
+    "band": "BAND1",
+    "active": true,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 16.0,
+    "gain_db": 3.1,
+    "q": 1.4142
+   },
+   {
+    "band": "BAND2",
+    "active": true,
+    "type_code": 4,
+    "type": "high_pass",
+    "freq_hz": 38.0,
+    "gain_db": 0.0,
+    "q": 1.7
+   },
+   {
+    "band": "BAND3",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 344.0,
+    "gain_db": -7.5,
+    "q": 5.98
+   },
+   {
+    "band": "BAND4",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 449.0,
+    "gain_db": -3.9,
+    "q": 3.63
+   },
+   {
+    "band": "BAND5",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 778.0,
+    "gain_db": -4.9,
+    "q": 3.0
+   },
+   {
+    "band": "BAND6",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 1272.0,
+    "gain_db": -2.6,
+    "q": 2.09
+   },
+   {
+    "band": "BAND7",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 1734.0,
+    "gain_db": -6.7,
+    "q": 3.0
+   },
+   {
+    "band": "BAND8",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 3135.0,
+    "gain_db": -8.8,
+    "q": 3.0
+   },
+   {
+    "band": "BAND9",
+    "active": true,
+    "type_code": 2,
+    "type": "high_shelf",
+    "freq_hz": 14396.0,
+    "gain_db": -1.3,
+    "q": 0.7071
+   },
+   {
+    "band": "BAND10",
+    "active": true,
+    "type_code": 0,
+    "type": "peaking",
+    "freq_hz": 928.0,
+    "gain_db": -4.8,
+    "q": 6.0
+   }
+  ],
+  "peq_R_set": [
+   {
+    "band": "BAND1_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 224.0,
+    "gain_db": -4.1,
+    "q": 6.0
+   },
+   {
+    "band": "BAND2_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 290.0,
+    "gain_db": -6.9,
+    "q": 6.0
+   },
+   {
+    "band": "BAND3_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 349.0,
+    "gain_db": -8.4,
+    "q": 5.98
+   },
+   {
+    "band": "BAND4_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 618.0,
+    "gain_db": -6.4,
+    "q": 3.0
+   },
+   {
+    "band": "BAND5_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 801.0,
+    "gain_db": -5.0,
+    "q": 3.0
+   },
+   {
+    "band": "BAND6_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 1017.0,
+    "gain_db": -3.2,
+    "q": 2.09
+   },
+   {
+    "band": "BAND7_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 1878.0,
+    "gain_db": -6.4,
+    "q": 3.0
+   },
+   {
+    "band": "BAND8_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 3112.0,
+    "gain_db": -9.5,
+    "q": 3.0
+   },
+   {
+    "band": "BAND9_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 1395.0,
+    "gain_db": -5.2,
+    "q": 5.98
+   },
+   {
+    "band": "BAND10_R",
+    "active": true,
+    "type_code": 0,
+    "freq_hz": 915.0,
+    "gain_db": -7.6,
+    "q": 6.0
+   }
+  ],
+  "peq_R_note": "R set differs from L set; compiled SST EFX blobs contain only the L set on both channels (experimental). Where/if the R set is applied is open (hypothesis).",
+  "modules": {
+   "MAXX_BASS_EFFECT": 0.0,
+   "MAXX_BASS_FREQUENCY": 20.0,
+   "MAXX_BASS_ACTIVE": 0.0,
+   "MAXX_HF_EFFECT": 0.0,
+   "MAXX_HF_FREQUENCY": 20000.0,
+   "MAXX_HF_ACTIVE": 0.0,
+   "MAXX_3D_EFFECT": 0.0,
+   "MAXX_3D_SPAN": 1.0,
+   "MAXX_3D_LOW_FREQUENCY": 0.0,
+   "MAXX_3D_ACTIVE": 0.0,
+   "IVOLUME_GAIN": 2.0,
+   "IVOLUME_DYNAMIC": -80.0,
+   "IVOLUME_LOW_LEVEL_GAIN": 0.0,
+   "IVOLUME_GATE": -140.0,
+   "IVOLUME_A_LEVELER_ACTIVE": 0.0,
+   "IVOLUME_HARDKNEE": 1.0,
+   "IVOLUME_ACTIVE": 1.0,
+   "IVOLUME_A_LEVELER_THRESHOLD": -40.0,
+   "IVOLUME_B_LEVELER_ACTIVE": 0.0,
+   "IVOLUME_B_LEVELER_THRESHOLD": -40.0,
+   "IVOLUME_LEVELER_SELECT": 0.0,
+   "IVOLUME_TRIM_OUTPUT": -1.0,
+   "MAXX_BASS_HIGH_PASS_ACTIVE": 0.0,
+   "MAXX_BASS_HIGH_PASS_FREQ": 20.0,
+   "IVOLUME_RANGE_FACTOR": 1.0,
+   "MAXX_BASS_RANGE_FACTOR": 1.0,
+   "MAXX_HF_RANGE_FACTOR": 1.0,
+   "MAXX_3D_RANGE_FACTOR": 1.0,
+   "MAXX_BASS_ORIGINAL_BASS": 0.0,
+   "CENTER_PAN": 0.0,
+   "CENTER_ACTIVE": 0.0,
+   "CENTER_GAIN_CENTER": 50.0,
+   "CENTER_GAIN_LEFTRIGHT": 50.0,
+   "LEVELER_ACTIVE": 0.0,
+   "LEVELER_CURVE": 2.0,
+   "MAXX_BASS_COMP_INT": 0.0,
+   "MAXX_BASS_CUTOFF_RATIO": 0.5,
+   "MAXX_BASS_INTENSITY_RATIO": 1.0,
+   "MAXX_BASS_OUTPUT_LP_RATIO_A": 20.0,
+   "MAXX_BASS_OUTPUT_LP_RATIO_B": 20.0,
+   "MAXX_BASS_INPUT_HP_RATIO": 0.0,
+   "MAXX_BASS_AMOUNT": 1.0,
+   "VOLUME_COMPRESSOR_ACTIVE": 0.0,
+   "VOLUME_COMPRESSOR_RATIO": 4.08,
+   "VOLUME_COMPRESSOR_THRESHOLD": -10.0,
+   "VOLUME_COMPRESSOR_ATTACK": 88.0,
+   "VOLUME_COMPRESSOR_RELEASE": 1510.0,
+   "VOLUME_COMPRESSOR_MAKEUP": 0.0,
+   "VOLUME_COMPRESSOR_KNEE": 1.0,
+   "LEVELER_ATTACK": 1521.0,
+   "LEVELER_RELEASE": 2511.0,
+   "LEVELER_Q": 2.0,
+   "IVOLUME_CEILING": 0.0,
+   "MULTIBAND_ACTIVE": 0.0,
+   "EXCITER_ACTIVE": 0.0,
+   "EXCITER_DRY_GAIN": 0.0,
+   "EXCITER_WET_GAIN": 0.0,
+   "EXCITER_PRESET": 5.0,
+   "MAXX_BASS_SOLO": 0.0,
+   "MAXX_BASS_WIDEBAND_MODE": 1.0,
+   "LEVELER_MAKEUP": 0.0,
+   "LEVELER_THRESHOLD": -8.0,
+   "LEVELER_MODE": 0.0,
+   "LEVELER_WEIGHT_FRONT": 0.5,
+   "LEVELER_WEIGHT_CENTER": 0.5,
+   "LEVELER_WEIGHT_LFE": 0.5,
+   "LEVELER_WEIGHT_REAR_SIDES": 0.5,
+   "MAXX_BASS_STEREO_MODE": 0.0,
+   "IVOLUME_THERMAL_ATT": 0.001,
+   "IVOLUME_THERMAL_REL": 10.2,
+   "IVOLUME_CUTOFF_EDY_L": 4000.0,
+   "IVOLUME_CUTOFF_EDY_R": 4000.0,
+   "IVOLUME_CUTOFF_LS_L": 4001.8,
+   "IVOLUME_CUTOFF_LS_R": 4000.0,
+   "IVOLUME_CUTOFF_NYQ_PCT": 0.85,
+   "IVOLUME_EX_COMP_THRESHOLD_L": 0.0,
+   "IVOLUME_EX_COMP_THRESHOLD_R": 0.0,
+   "IVOLUME_CREEP_GAIN_L": 0.0,
+   "IVOLUME_CREEP_GAIN_R": 0.0,
+   "IVOLUME_CREEP_CUTOFF_L": 200.0,
+   "IVOLUME_CREEP_CUTOFF_R": 200.0,
+   "IVOLUME_R2A_L": 1.0,
+   "IVOLUME_R2A_R": 1.0,
+   "IVOLUME_PANEL_THERMAL_ON_OFF": 0.0,
+   "IVOLUME_PANEL_TMAX": 45.0,
+   "IVOLUME_TRANSIENT_TIME": 5.0,
+   "IVOLUME_THERMAL_LIMITER_INTERVAL_TOLERANCE": 0.5,
+   "IVOLUME_THERMAL_LIMITER_MAX_GR": -300.0,
+   "IVOLUME_THERMAL_LIMITER_LINK_AMOUNT": -300.0,
+   "IVOLUME_THERMAL_LIMITER_RELEASE_TIME": 0.25,
+   "IVOLUME_PANEL_PMAX_SMOOTH_TIME": 0.0,
+   "IVOLUME_PANEL_XFADE_MARGIN": 1.0,
+   "IVOLUME_PANEL_INITIAL_AMBIENT_TEMP": 25.0,
+   "IVOLUME_PANEL_PMAX_STEADY_STATE_SMOOTH_TIME": 60000.0,
+   "IVOLUME_PANEL_CPU_MARGIN_POWER_THRESH": -60.0,
+   "IVOLUME_PANEL_CPU_MARGIN_TEMPERATURE": 1.5,
+   "IVOLUME_PANEL_FAIL_SAFE_MUTE_THRESH": 0.0,
+   "IVOLUME_PANEL_FAIL_SAFE_UNMUTE_THRESH": 0.0,
+   "MULTITRIM_ACTIVE": 1.0,
+   "LOUDNESS_ACTIVE": 0.0,
+   "LOUDNESS_RANGE": 25.0,
+   "LOUDNESS_RATIO": 1.0,
+   "LOUDNESS_CONFIG": 0.0,
+   "MAXX_3D_CENTER_CTRL_DISABLE": 0.0,
+   "LOUDNESS_CALIB_OFFSET": 0.0,
+   "MAXX_BASS_SMOOTHING_ENABLE": 0.0,
+   "MAXX_3D_SMOOTHING_ENABLE": 0.0,
+   "MULTIBAND_SMOOTHING_ENABLE": 0.0,
+   "VARISLOPE_XOV_SMOOTHING_ENABLE": 0.0,
+   "MAXX_BASS_SMOOTHING_TIME_CONSTANT": 7.0,
+   "MAXX_3D_SMOOTHING_TIME_CONSTANT": 7.0,
+   "MULTIBAND_SMOOTHING_TIME_CONSTANT": 7.0,
+   "VARISLOPE_XOV_SMOOTHING_TIME_CONSTANT": 7.0,
+   "VARISLOPE_XOV_ACTIVE": 0.0,
+   "VARISLOPE_XOV_TILT_BAND0_GAIN": 0.0,
+   "VARISLOPE_XOV_BAND0_ON": 0.0,
+   "VARISLOPE_XOV_BAND0_FREQ": 100.0,
+   "VARISLOPE_XOV_BAND0_TYPE": 2.0,
+   "VARISLOPE_XOV_BAND0_SLOPE": 1.0,
+   "VARISLOPE_XOV_BAND1_ON": 0.0,
+   "VARISLOPE_XOV_BAND1_FREQ": 16000.0,
+   "VARISLOPE_XOV_BAND1_TYPE": 0.0,
+   "VARISLOPE_XOV_BAND1_SLOPE": 1.0,
+   "VARISLOPE_XOV_TILT_BAND1_GAIN": 0.0,
+   "VARISLOPE_XOV_TILT_BAND0_Q": 0.71,
+   "VARISLOPE_XOV_TILT_BAND1_Q": 0.71,
+   "VARISLOPE_XOV_BAND2_ON": 0.0,
+   "VARISLOPE_XOV_BAND2_FREQ": 250.0,
+   "VARISLOPE_XOV_BAND2_TYPE": 4.0,
+   "VARISLOPE_XOV_BAND2_SLOPE": 0.0,
+   "VARISLOPE_XOV_BAND3_ON": 0.0,
+   "VARISLOPE_XOV_BAND3_FREQ": 4000.0,
+   "VARISLOPE_XOV_BAND3_TYPE": 4.0,
+   "VARISLOPE_XOV_BAND3_SLOPE": 0.0,
+   "VARISLOPE_XOV_TILT_BAND2_GAIN": 0.0,
+   "VARISLOPE_XOV_TILT_BAND3_GAIN": 0.0,
+   "VARISLOPE_XOV_TILT_BAND2_Q": 0.71,
+   "VARISLOPE_XOV_TILT_BAND3_Q": 0.71,
+   "VARISLOPE_XOV_BAND0_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND1_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND2_CHANNEL_MODE": 0.0,
+   "VARISLOPE_XOV_BAND3_CHANNEL_MODE": 0.0,
+   "LINKLAWS_ACTIVE": 0.0,
+   "MAXX_BASS_INTENSITY_R": 0.0,
+   "MAXX_BASS_AMOUNT_R": 1.0,
+   "MAXX_BASS_FREQ_R": 50.0,
+   "MAXX_BASS_NOISE_GATE_THRESHOLD": -90.0,
+   "MAXX_BASS_NOISE_GATE_FLOOR": -40.0,
+   "FEQ_GROUP0_ACTIVE": 0.0,
+   "FEQ_GROUP1_ACTIVE": 0.0
+  }
+ },
+ "volume_dependent_curves": {
+  "source": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{0a1c0583-5025-4764-bc2e-c79dc5c382c8}\\FxProperties {00010003-cec7-42c8-84d7-df4036fb771b},1 ('Linear' table) + group {00010001-b2cd-472f-b34b-5b83fbebcd46}",
+  "evidence": "live + experimental (interp(src*10,x,y) reproduces every live dst value)",
+  "model": "dst = interp(system_volume_scalar*1000, x, y)",
+  "curves": [
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 16,
+    "dst_name": "MAAP_IVOLUME_LOW_LEVEL_GAIN",
+    "x_volume_permille": [
+     0,
+     300,
+     400,
+     550,
+     750,
+     1000
+    ],
+    "y": [
+     20.0,
+     20.0,
+     19.0,
+     15.0,
+     13.0,
+     32.0
+    ],
+    "live_value": 18.446
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 52,
+    "dst_name": "MAAP_BAND2_GAIN",
+    "x_volume_permille": [
+     0,
+     190,
+     320,
+     400,
+     1000
+    ],
+    "y": [
+     -3.7,
+     -3.7,
+     -4.6,
+     -7.1,
+     -7.1
+    ],
+    "live_value": -7.1
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 62,
+    "dst_name": "MAAP_BAND3_GAIN",
+    "x_volume_permille": [
+     0,
+     190,
+     400,
+     600,
+     1000
+    ],
+    "y": [
+     4.9,
+     4.9,
+     4.4,
+     4.2,
+     4.2
+    ],
+    "live_value": 4.379
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 112,
+    "dst_name": "MAAP_BAND8_GAIN",
+    "x_volume_permille": [
+     0,
+     190,
+     400,
+     600,
+     1000
+    ],
+    "y": [
+     4.9,
+     4.9,
+     4.4,
+     4.2,
+     2.1
+    ],
+    "live_value": 4.379
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 157,
+    "dst_name": "MAAP_MAXX_BASS_COMP_INT",
+    "x_volume_permille": [
+     0,
+     750,
+     1000
+    ],
+    "y": [
+     42.0,
+     42.0,
+     40.0
+    ],
+    "live_value": 42.0
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 159,
+    "dst_name": "MAAP_MAXX_BASS_INTENSITY_RATIO",
+    "x_volume_permille": [
+     0,
+     500,
+     1000
+    ],
+    "y": [
+     0.59,
+     0.59,
+     0.59
+    ],
+    "live_value": 0.59
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 160,
+    "dst_name": "MAAP_MAXX_BASS_OUTPUT_LP_RATIO_A",
+    "x_volume_permille": [
+     0,
+     800,
+     850,
+     1000
+    ],
+    "y": [
+     3.16,
+     3.16,
+     2.36,
+     2.36
+    ],
+    "live_value": 3.16
+   },
+   {
+    "src": 2800,
+    "src_name": "MAAP_MASTER_PARAM_1",
+    "dst": 377,
+    "dst_name": "MAAP_PEQ3_BAND4_GAIN",
+    "x_volume_permille": [
+     0,
+     1000
+    ],
+    "y": [
+     7.0,
+     0.0
+    ],
+    "live_value": 4.055
+   }
+  ]
+ },
+ "sst_compiled_biquads": {
+  "evidence": "live + experimental: Q30 biquads [b1,b2,-a1,-a2,b0] per channel; frequency/gain match MaxxAudio PEQ bands",
+  "efx_FAACC8CC": {
+   "source": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}\\0000\\SSTPPCfg\\{FAACC8CC-B365-4964-B4B8-BD4DEB18D922}\\RearLineOutWaveSST\\EFX\\0",
+   "matches": "maxxaudio_efx.peq_L BAND1..BAND10",
+   "biquads": [
+    {
+     "param_id": 5632,
+     "q30_L": [
+      -1533018659,
+      765991599,
+      2145740855,
+      -1072004657,
+      767029872
+     ],
+     "L_equals_R": true,
+     "flags": [
+      1,
+      1
+     ],
+     "extremum_hz": 10.6,
+     "extremum_db": -6.8,
+     "db_at_20hz": -6.78,
+     "db_at_1khz": -2.92,
+     "db_at_20khz": -2.92
+    },
+    {
+     "param_id": 5633,
+     "q30_L": [
+      -2139943610,
+      1069971805,
+      2139930373,
+      -1066215023,
+      1069971805
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 10.0,
+     "extremum_db": -23.21,
+     "db_at_20hz": -23.21,
+     "db_at_1khz": -0.0,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5634,
+     "q30_L": [
+      -2132944554,
+      1064945200,
+      2132944554,
+      -1061366997,
+      1070163621
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 343.3,
+     "extremum_db": -7.5,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -0.04,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5635,
+     "q30_L": [
+      -2122282387,
+      1056105595,
+      2122282387,
+      -1052211430,
+      1069847659
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 450.3,
+     "extremum_db": -3.9,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -0.09,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5636,
+     "q30_L": [
+      -2089417291,
+      1036729236,
+      2089417291,
+      -1026557556,
+      1063570144
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 774.7,
+     "extremum_db": -4.9,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -1.49,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5637,
+     "q30_L": [
+      -2024551237,
+      991429665,
+      2024551237,
+      -979201337,
+      1061513497
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 1269.7,
+     "extremum_db": -2.6,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -1.28,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5638,
+     "q30_L": [
+      -1983023900,
+      991660525,
+      1983023900,
+      -961484762,
+      1043566061
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 1731.2,
+     "extremum_db": -6.7,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -0.55,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5639,
+     "q30_L": [
+      -1773483479,
+      928287185,
+      1773483479,
+      -860320972,
+      1005775611
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 3126.1,
+     "extremum_db": -8.8,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -0.14,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5640,
+     "q30_L": [
+      415085603,
+      203629555,
+      -350610140,
+      -204531152,
+      1010167958
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 23000.0,
+     "extremum_db": -1.3,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": -0.0,
+     "db_at_20khz": -1.28
+    },
+    {
+     "param_id": 5641,
+     "q30_L": [
+      -2103655383,
+      1051519198,
+      2103655383,
+      -1045530497,
+      1067753122
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 931.3,
+     "extremum_db": -4.79,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -2.65,
+     "db_at_20khz": -0.0
+    }
+   ]
+  },
+  "mfx_52983D04": {
+   "source": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}\\0000\\SSTPPCfg\\{52983D04-2414-88B4-A2A2-C1397E13B022}\\RearLineOutWaveSST\\MFX\\0",
+   "matches": "maxxaudio_mfx.peq_main BAND1..BAND7",
+   "biquads": [
+    {
+     "param_id": 5632,
+     "q30_L": [
+      -2138755500,
+      1069377750,
+      2138737762,
+      -1065031413,
+      1069377750
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 10.0,
+     "extremum_db": -25.75,
+     "db_at_20hz": -25.75,
+     "db_at_1khz": -0.0,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5633,
+     "q30_L": [
+      -2142760496,
+      1070395087,
+      2142760496,
+      -1069098642,
+      1072445379
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 66.1,
+     "extremum_db": -7.1,
+     "db_at_20hz": -0.02,
+     "db_at_1khz": -0.0,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5634,
+     "q30_L": [
+      -2116205524,
+      1032560590,
+      2116205524,
+      -1042729173,
+      1083910407
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 120.6,
+     "extremum_db": 4.38,
+     "db_at_20hz": 0.17,
+     "db_at_1khz": 0.36,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5635,
+     "q30_L": [
+      -2134696050,
+      1061810027,
+      2134696050,
+      -1062153357,
+      1074085154
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 256.7,
+     "extremum_db": 0.5,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.0,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5636,
+     "q30_L": [
+      -2132962168,
+      1063338108,
+      2132962168,
+      -1060041908,
+      1070445625
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 211.5,
+     "extremum_db": -5.7,
+     "db_at_20hz": -0.0,
+     "db_at_1khz": -0.03,
+     "db_at_20khz": -0.0
+    },
+    {
+     "param_id": 5637,
+     "q30_L": [
+      -2113227869,
+      1044024645,
+      2113227869,
+      -1046923517,
+      1076640695
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 638.2,
+     "extremum_db": 1.7,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.2,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5638,
+     "q30_L": [
+      -1915877008,
+      839138088,
+      1915877008,
+      -851281614,
+      1085885350
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 745.2,
+     "extremum_db": 0.9,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.85,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5639,
+     "q30_L": [
+      0,
+      0,
+      0,
+      0,
+      1073741824
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 10.0,
+     "extremum_db": 0.0,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.0,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5640,
+     "q30_L": [
+      0,
+      0,
+      0,
+      0,
+      1073741824
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 10.0,
+     "extremum_db": 0.0,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.0,
+     "db_at_20khz": 0.0
+    },
+    {
+     "param_id": 5641,
+     "q30_L": [
+      731461431,
+      273627084,
+      -731461431,
+      -273627084,
+      1073741824
+     ],
+     "L_equals_R": true,
+     "flags": [
+      0,
+      0
+     ],
+     "extremum_hz": 10.0,
+     "extremum_db": 0.0,
+     "db_at_20hz": 0.0,
+     "db_at_1khz": 0.0,
+     "db_at_20khz": 0.0
+    }
+   ]
+  }
+ },
+ "ti_smartamp_efx": {
+  "source": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e96c-e325-11ce-bfc1-08002be10318}\\0000\\SSTPPCfg\\{9A44A769-1A51-464A-A54B-1A4084BF370B}\\SPK\\EFX\\0 and \\65536 (1056 B each)",
+  "evidence": "live == static (byte-identical to tiampext3k.inf DeviceExtension_Install9.AddReg); decode experimental",
+  "position": 9,
+  "fs": 48000,
+  "crossovers": [
+   {
+    "type": "Linkwitz-Riley 4th order",
+    "freq_hz": 400,
+    "word_index": [
+     25,
+     35
+    ]
+   },
+   {
+    "type": "Linkwitz-Riley 4th order",
+    "freq_hz": 3002,
+    "word_index": [
+     0,
+     15
+    ]
+   }
+  ],
+  "gains": [
+   {
+    "word": 93,
+    "db": -11.8
+   },
+   {
+    "word": 98,
+    "db": -1.2,
+    "note": "+8.9 dB @20 kHz shelf"
+   },
+   {
+    "word": 174,
+    "db": -13.5
+   }
+  ],
+  "decoder": "tools/ti_blob_decode.py",
+  "interpretation": "hypothesis: band split + level trims inside TI SmartAmp algorithm (tisa_2p2) on the SST DSP; channel mapping open"
+ },
+ "smart_amp_hw": {
+  "source": "...\\{4d36e96c-...}\\0000\\ExtAmp, \\SSTCus, \\SettingsEx, \\TPAMP; service TISmartAmpService (oem78.inf, running)",
+  "evidence": "live",
+  "values": {
+   "supportTAS2770": 1,
+   "TAS2770withCFG": 0,
+   "TiSmartAMP": 1,
+   "SmartAMPVILoopbackPinId": 24,
+   "SmartAMPVILoopbackADCId": 7,
+   "I2SInPinId": 24,
+   "ClassD_offset_L": 740,
+   "ClassD_offset_R": 1780,
+   "R0_smartAmpLoopbackStreamId": 1,
+   "SecondaryChannelConfig": 3,
+   "MA8Full": 1,
+   "MA8Reduce": 1
+  },
+  "extamp_log": "live: ExtAmp\\Log entry 001 'LoadFile Fail' at driver start; then SmartAmpCMD sac=4/3/0 sequence",
+  "extamp_log_interpretation": "hypothesis: sac codes are amp power/stream states (3 = play, 4 = idle); 'LoadFile Fail' = optional TAS2770 cfg file absent (TAS2770withCFG=0); not verified"
+ }
+}
