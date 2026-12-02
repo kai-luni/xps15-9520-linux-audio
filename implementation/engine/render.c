@@ -34,11 +34,12 @@ static int number(const char *arg, double *value)
 
 int main(int argc, char **argv)
 {
-    double rate, vol, stages;
-    if (argc != 4 || !number(argv[1], &rate) || !number(argv[2], &vol) || !number(argv[3], &stages)
+    double rate, vol, stages, makeup = 0;
+    if (argc < 4 || argc > 5 || !number(argv[1], &rate) || !number(argv[2], &vol) || !number(argv[3], &stages)
+        || (argc == 5 && (!number(argv[4], &makeup) || makeup < 0 || makeup > XPS_MAKEUP_MAX_DB))
         || rate < 32000 || rate > 192000 || rate != floor(rate) || vol < 0 || vol > 1
         || stages < 0 || stages > XPS_STAGES || stages != floor(stages)) {
-        fputs("Usage: render RATE VOLUME_0_1 STAGE_MASK <in.f32le >out.f32le (stereo)\n", stderr);
+        fputs("Usage: render RATE VOLUME_0_1 STAGE_MASK [MAKEUP_DB_0_20] <in.f32le >out.f32le (stereo)\n", stderr);
         return 2;
     }
     struct dsp *d = dsp_new(rate);
@@ -54,7 +55,7 @@ int main(int argc, char **argv)
             left[i] = load32(raw + i*8);
             right[i] = load32(raw + i*8 + 4);
         }
-        dsp_run(d, (uint32_t)(n/8), left, right, left, right, (float)vol, (float)stages, XPS_CAPTURE_GATE);
+        dsp_run(d, (uint32_t)(n/8), left, right, left, right, (float)vol, (float)stages, XPS_CAPTURE_GATE, (float)makeup);
         for (size_t i = 0; i < n/8; ++i) {
             store32(raw+i*8, left[i]);
             store32(raw+i*8+4, right[i]);

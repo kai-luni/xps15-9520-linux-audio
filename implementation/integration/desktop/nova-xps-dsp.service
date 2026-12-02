@@ -1,0 +1,16 @@
+# xps-audio owned
+[Unit]
+Description=Dell XPS 15 9520 speaker DSP (PipeWire filter-chain client)
+After=pipewire.service wireplumber.service
+BindsTo=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/xps-audio/nova-xps-dsp.sh
+Restart=on-failure
+RestartSec=3
+RestartPreventExitStatus=3
+Slice=session.slice
+
+[Install]
+WantedBy=pipewire.service

@@ -17,8 +17,9 @@ PROFILE = json.loads((Path(__file__).resolve().parents[2] / 'windows-dsp-paramet
 PEAK = 10 ** (-3 / 20)
 
 
-def run(signal, rate=48000, volume=.44, stages=255):
-    p = subprocess.run([RENDER, str(rate), str(volume), str(stages)], input=signal.astype('<f4').tobytes(),
+def run(signal, rate=48000, volume=.44, stages=255, makeup=None):
+    extra = [] if makeup is None else [str(makeup)]
+    p = subprocess.run([RENDER, str(rate), str(volume), str(stages), *extra], input=signal.astype('<f4').tobytes(),
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
     return np.frombuffer(p.stdout, '<f4').reshape(-1, 2)
 
@@ -84,6 +85,24 @@ class DspTests(unittest.TestCase):
             self.assertLess(db(rms(y[-rate: -rate//4])), -15)
             self.assertLess(np.max(np.abs(y[-300:])), 1e-5)
 
+    def test_makeup_gain_after_protection(self):
+        rate = 48000
+        quiet = tone(1000, -40, duration=2)
+        base = run(quiet)
+        np.testing.assert_array_equal(run(quiet, makeup=0), base)
+        lifted = run(quiet, makeup=14)[rate:]
+        self.assertAlmostEqual(db(rms(lifted) / rms(base[rate:])), 14, delta=.01)
+        rng = np.random.default_rng(14)
+        loud = np.vstack((rng.uniform(-1, 1, (rate, 2)), tone(63, 0, duration=2), tone(1900, 0, duration=2)))
+        for makeup in (14, 20):
+            y = run(loud, makeup=makeup)
+            self.assertTrue(np.all(np.isfinite(y)))
+            self.assertLessEqual(np.max(np.abs(y)), PEAK + 1e-7)
+            self.assertLess(db(rms(y[2 * rate:])), -15)
+        for bad in ('-1', '21', 'nan'):
+            p = subprocess.run([RENDER, '48000', '.44', '255', bad], input=b'', capture_output=True)
+            self.assertEqual(p.returncode, 2)
+
     def test_silence_and_spatial_control(self):
         x = tone(1000, -30, right=False)
         self.assertEqual(np.count_nonzero(run(x, stages=127)[:, 1]), 0)
@@ -118,10 +137,11 @@ class DspTests(unittest.TestCase):
         try:
             x = np.full(1024, .005, dtype=np.float32)
             y = np.zeros_like(x)
-            v, s = C.c_float(.44), C.c_float(255)
+            v, s, m = C.c_float(.44), C.c_float(255), C.c_float(0)
             for i, p in enumerate((x.ctypes.data, x.ctypes.data, y.ctypes.data, y.ctypes.data,
                                    C.addressof(v), C.addressof(s))):
                 d.connect(h, i, p)
+            d.connect(h, 9, C.addressof(m))  # makeup port
             d.activate(h)
             d.run(h, len(x))
             self.assertTrue(np.all(np.isfinite(y)))
@@ -129,6 +149,20 @@ class DspTests(unittest.TestCase):
             v.value, s.value = 1, 0
             d.run(h, len(x))
             self.assertLess(abs(y[0]-last), 2e-4)
+            # Makeup through the LV2 port: settles to +14 dB without a step (1 kHz, -40 dBFS).
+            # 960 samples hold exactly 20 periods, so every block sees the same input.
+            x[:] = tone(1000, -40, duration=1024 / 48000)[:, 0]
+            v.value, s.value, n = .44, 255, 960
+            d.activate(h)
+            for _ in range(48):
+                d.run(h, n)
+            flat = y[:n].copy()
+            m.value = 14
+            d.run(h, n)
+            self.assertLess(abs(y[0] - flat[0]), 2e-4)
+            for _ in range(48):
+                d.run(h, n)
+            self.assertAlmostEqual(db(rms(y[:n]) / rms(flat)), 14, delta=.05)
         finally:
             d.cleanup(h)
 

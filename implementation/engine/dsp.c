@@ -20,7 +20,7 @@ struct curve { int n; double x[6], y[6]; };
 #include "profile.h"
 
 struct dsp {
-    double rate, volume, tuned_volume, wet[8], gate, trim;
+    double rate, volume, tuned_volume, wet[8], gate, trim, makeup;
     bool started;
     unsigned tick;
     double fast_slew, volume_slew;
@@ -30,7 +30,7 @@ struct dsp {
     double cross[2][2], cross_slew[2], band_power[3];
     double volume_power, level_power, comp_gain, level_gain, low_level_gain;
     double comp_attack, comp_release, level_attack, level_release;
-    double peak_gain, rms_gain, power, low_power, load_lp[2], load_slew;
+    double peak_gain, makeup_peak_gain, rms_gain, power, low_power, load_lp[2], load_slew;
     double peak_release, safety_attack, safety_release, rms_release;
 };
 
@@ -164,7 +164,7 @@ void dsp_reset(struct dsp *d)
     d->safety_attack = slew(r, 35);
     d->safety_release = slew(r, 420);
     d->rms_release = slew(r, 440);
-    d->peak_gain = d->rms_gain = d->comp_gain = d->level_gain = 1.;
+    d->peak_gain = d->makeup_peak_gain = d->rms_gain = d->comp_gain = d->level_gain = 1.;
     retune(d);
 }
 
@@ -198,8 +198,11 @@ static void protect(struct dsp *d, double y[2])
 }
 
 void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *right,
-             float *out_left, float *out_right, float volume, float stages, float gate)
+             float *out_left, float *out_right, float volume, float stages, float gate, float makeup_db)
 {
+    /* Level makeup after speaker protection (the listening-test placement), followed by a
+     * peak-only stage at the same ceiling; it acts only on the rare peaks the makeup lifts over it. */
+    const double makeup_target = amp(isfinite(makeup_db) ? clamp(makeup_db, 0., XPS_MAKEUP_MAX_DB) : 0.);
     const double v = isfinite(volume) ? clamp(volume, 0., 1.) : XPS_VOLUME;
     /* A fractional mask has no stable interpretation (e.g. host automation). */
     const unsigned mask = isfinite(stages) && stages >= 0 && stages <= XPS_STAGES && stages == truncf(stages)
@@ -212,6 +215,7 @@ void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *rig
         d->started = true;
         d->volume = v;
         d->trim = trim_target;
+        d->makeup = makeup_target;
         d->gate = open ? 1. : 0.;
         memcpy(d->wet, wants, sizeof(wants));
         retune(d);
@@ -223,6 +227,7 @@ void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *rig
         double source[2] = {left ? input(left[i]) : 0., right ? input(right[i]) : 0.}, y[2], band[3][2];
         d->volume = mix(d->volume, v, d->volume_slew);
         d->trim = mix(d->trim, trim_target, d->fast_slew);
+        d->makeup = mix(d->makeup, makeup_target, d->fast_slew);
         if (open) d->gate = mix(d->gate, 1., d->fast_slew);
         for (int j = 0; j < 8; ++j) d->wet[j] = mix(d->wet[j], wants[j], d->fast_slew);
         if (++d->tick == CONTROL_PERIOD) {
@@ -289,6 +294,13 @@ void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *rig
             y[c] = mix(y[c], eq, d->wet[1])*d->trim;
         }
         protect(d, y);
+        y[0] *= d->makeup;
+        y[1] *= d->makeup;
+        double peak = fmax(fabs(y[0]), fabs(y[1]));
+        d->makeup_peak_gain = fmin(fmin(1., CEILING / fmax(1e-30, peak)),
+                                   mix(d->makeup_peak_gain, 1., d->peak_release));
+        for (int c = 0; c < 2; ++c)
+            y[c] = clamp(y[c]*d->makeup_peak_gain, -CEILING, CEILING);
         if (out_left) out_left[i] = (float)(y[0]*d->gate);
         if (out_right) out_right[i] = (float)(y[1]*d->gate);
     }
