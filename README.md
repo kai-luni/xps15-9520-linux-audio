@@ -8,4 +8,4 @@ Nativer Stereo-DSP (C11, LV2) für die eingebauten Lautsprecher des Dell XPS 15 
 
 Bauen, Testen und Einrichten: [`implementation/README.md`](implementation/README.md).
 
-Lizenz: MIT (siehe `LICENSE`). Keine Gewähr; nur für dieses Modell geprüft (Kubuntu 26.04, PipeWire 1.6.2).
+Lizenz: MIT (siehe `LICENSE`); der mitgelieferte LV2-Header behält seine eigene Lizenz (`implementation/engine/vendor/LV2-COPYING`). Keine Gewähr; nur für dieses Modell geprüft (Kubuntu 26.04, PipeWire 1.6.2).
