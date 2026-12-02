@@ -8,4 +8,4 @@ Nativer Stereo-DSP (C11, LV2) für die eingebauten Lautsprecher des Dell XPS 15 
 
 Bauen, Testen und Einrichten: [`implementation/README.md`](implementation/README.md).
 
-Keine Gewähr; nur für dieses Modell geprüft (Kubuntu 26.04, PipeWire 1.6.2).
+Lizenz: MIT (siehe `LICENSE`). Keine Gewähr; nur für dieses Modell geprüft (Kubuntu 26.04, PipeWire 1.6.2).
