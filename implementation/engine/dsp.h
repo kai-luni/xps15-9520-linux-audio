@@ -6,7 +6,7 @@
 #define XPS_STAGES 255u
 #define XPS_VOLUME .44f
 #define XPS_CAPTURE_GATE 1.f
-#define XPS_MAKEUP_MAX_DB 20.f
+#define XPS_MAKEUP_MAX_DB 30.f
 
 enum xps_port { IN_L, IN_R, OUT_L, OUT_R, VOLUME, STAGES, GATE, HOST_L, HOST_R, MAKEUP, XPS_PORTS };
 

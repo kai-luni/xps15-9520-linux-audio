@@ -39,7 +39,7 @@ int main(int argc, char **argv)
         || (argc == 5 && (!number(argv[4], &makeup) || makeup < 0 || makeup > XPS_MAKEUP_MAX_DB))
         || rate < 32000 || rate > 192000 || rate != floor(rate) || vol < 0 || vol > 1
         || stages < 0 || stages > XPS_STAGES || stages != floor(stages)) {
-        fputs("Usage: render RATE VOLUME_0_1 STAGE_MASK [MAKEUP_DB_0_20] <in.f32le >out.f32le (stereo)\n", stderr);
+        fputs("Usage: render RATE VOLUME_0_1 STAGE_MASK [MAKEUP_DB_0_30] <in.f32le >out.f32le (stereo)\n", stderr);
         return 2;
     }
     struct dsp *d = dsp_new(rate);

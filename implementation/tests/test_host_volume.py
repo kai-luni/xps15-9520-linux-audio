@@ -54,8 +54,8 @@ def run(build):
 
         with tempfile.TemporaryDirectory(prefix='xps-host-volume-') as name:
             main(Path(name), build, chain=graph.read_text(), configure=configure,
-                 during_playback=live_check, tuning=tuning, gain=gain, stereo=True, makeup=14)
-    print('Private host volume: +14 dB makeup after protection, once-only host gain, balance, mute, and volume-dependent DSP verified.')
+                 during_playback=live_check, tuning=tuning, gain=gain, stereo=True, makeup=26)
+    print('Private host volume: +26 dB makeup after protection, once-only host gain, balance, mute, and volume-dependent DSP verified.')
 
 
 if __name__ == '__main__':

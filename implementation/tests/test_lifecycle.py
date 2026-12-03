@@ -71,7 +71,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(conf.count('alsa_output.pci-0000_00_1f.3.nova-speaker'), 2)
         self.assertNotIn('speaker-only', conf)
         self.assertIn('libpipewire-module-protocol-native', conf)
-        self.assertIn('makeup = 14', conf)
+        self.assertIn('makeup = 26', conf)
         self.assertEqual(conf.count('context.modules = ['), 1)
         self.assertNotIn('nofail ]\n    args', conf)
         self.assertLess(conf.index('protocol-native'), conf.index('module-filter-chain'))

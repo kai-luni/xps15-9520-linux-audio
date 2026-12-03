@@ -11,6 +11,15 @@
 #define LOW_SUSTAINED 0.05011872336272722 /* -26 dBFS RMS in the detector */
 #define TRIM 0.3981071705534972 /* -8 dB */
 #define CONTROL_PERIOD 32u
+/* Sustained-level guard after the makeup: never more than stock Linux sends with loud
+ * mastered music at 100 % (measured -13 dBFS RMS full band); bass kept 4 dB below that. */
+#define GUARD_FULL 0.22387211385683395 /* -13 dBFS RMS */
+#define GUARD_LOW 0.12589254117941673 /* -18 dBFS RMS in the ~155 Hz detector */
+#define LOOKAHEAD_MS 1.5
+#define LOOKAHEAD_MAX 512u
+#ifndef LIMITER_RELEASE_MS
+#define LIMITER_RELEASE_MS 30.
+#endif
 
 enum eq_type { HIGH_PASS, LOW_PASS, PEAK, HIGH_SHELF };
 struct biquad { double b0, b1, b2, a1, a2; };
@@ -30,8 +39,13 @@ struct dsp {
     double cross[2][2], cross_slew[2], band_power[3];
     double volume_power, level_power, comp_gain, level_gain, low_level_gain;
     double comp_attack, comp_release, level_attack, level_release;
-    double peak_gain, makeup_peak_gain, rms_gain, power, low_power, load_lp[2], load_slew;
+    double peak_gain, rms_gain, power, low_power, load_lp[2], load_slew;
     double peak_release, safety_attack, safety_release, rms_release;
+    /* Post-makeup sustained guard and look-ahead peak limiter (see finish()). */
+    double guard_lp[2], guard_power, guard_low_power, guard_gain, guard_average, guard_attack, guard_release;
+    double la_x[LOOKAHEAD_MAX][2], la_v[LOOKAHEAD_MAX], la_g[LOOKAHEAD_MAX], la_sum, la_gain, la_release;
+    uint64_t la_t[LOOKAHEAD_MAX], la_time;
+    unsigned la_len, la_head, la_count;
 };
 
 static double clamp(double x, double lo, double hi) { return fmin(hi, fmax(lo, x)); }
@@ -164,7 +178,15 @@ void dsp_reset(struct dsp *d)
     d->safety_attack = slew(r, 35);
     d->safety_release = slew(r, 420);
     d->rms_release = slew(r, 440);
-    d->peak_gain = d->makeup_peak_gain = d->rms_gain = d->comp_gain = d->level_gain = 1.;
+    d->peak_gain = d->rms_gain = d->comp_gain = d->level_gain = 1.;
+    d->guard_gain = d->la_gain = 1.;
+    d->guard_average = slew(r, 300);
+    d->guard_attack = slew(r, 150);
+    d->guard_release = slew(r, 1000);
+    d->la_release = slew(r, LIMITER_RELEASE_MS);
+    d->la_len = (unsigned)fmax(1., fmin(LOOKAHEAD_MAX - 1., round(r * LOOKAHEAD_MS / 1000.)));
+    for (unsigned i = 0; i < d->la_len; ++i) d->la_g[i] = 1.;
+    d->la_sum = d->la_len;
     retune(d);
 }
 
@@ -197,11 +219,50 @@ static void protect(struct dsp *d, double y[2])
         y[c] = clamp(y[c]*d->rms_gain*d->peak_gain, -CEILING, CEILING);
 }
 
+/* After the makeup: a stereo-linked look-ahead limiter at CEILING, then a slow sustained-level
+ * guard (full band and bass) on the limited signal. The limiter gain is the sliding minimum of the required gain
+ * over the look-ahead window, released, then box-averaged over the window, so it is never above
+ * what the delayed sample needs; the final clamp only catches rounding. Adds LOOKAHEAD_MS. */
+static void finish(struct dsp *d, double y[2])
+{
+    const unsigned n = d->la_len, w = n + 1u, M = LOOKAHEAD_MAX;
+    const uint64_t t = d->la_time++;
+    double need = fmin(1., CEILING / fmax(1e-30, fmax(fabs(y[0]), fabs(y[1]))));
+    while (d->la_count && d->la_v[(d->la_head + d->la_count - 1u) % M] >= need) --d->la_count;
+    unsigned back = (d->la_head + d->la_count++) % M;
+    d->la_v[back] = need;
+    d->la_t[back] = t;
+    while (d->la_t[d->la_head] + w <= t) { d->la_head = (d->la_head + 1u) % M; --d->la_count; }
+    d->la_gain = fmin(d->la_v[d->la_head], mix(d->la_gain, 1., d->la_release));
+    unsigned slot = (unsigned)(t % n);
+    d->la_sum += d->la_gain - d->la_g[slot];
+    d->la_g[slot] = d->la_gain;
+    if (slot == n - 1u) { d->la_sum = 0.; for (unsigned i = 0; i < n; ++i) d->la_sum += d->la_g[i]; }
+    double gain = fmin(1., d->la_sum / n);
+    unsigned now = (unsigned)(t % M), then = (unsigned)((t + M - n) % M);
+    double x0 = d->la_x[then][0], x1 = d->la_x[then][1];
+    d->la_x[now][0] = y[0];
+    d->la_x[now][1] = y[1];
+    y[0] = clamp(x0*gain, -CEILING, CEILING);
+    y[1] = clamp(x1*gain, -CEILING, CEILING);
+    for (int c = 0; c < 2; ++c)
+        d->guard_lp[c] = clean(mix(d->guard_lp[c], y[c], d->load_slew));
+    double mag = fmax(fabs(y[0]), fabs(y[1]));
+    double low = fmax(fabs(d->guard_lp[0]), fabs(d->guard_lp[1]));
+    /* Symmetric averaging: a true ~300 ms RMS, not a peak-biased envelope. */
+    d->guard_power = clean(mix(d->guard_power, mag*mag, d->guard_average));
+    d->guard_low_power = clean(mix(d->guard_low_power, low*low, d->guard_average));
+    double request = fmin(1., fmin(GUARD_FULL/sqrt(fmax(1e-30, d->guard_power)),
+                                  GUARD_LOW/sqrt(fmax(1e-30, d->guard_low_power))));
+    d->guard_gain = follow(d->guard_gain, request, d->guard_release, d->guard_attack);
+    y[0] *= d->guard_gain; /* gain <= 1: the ceiling still holds */
+    y[1] *= d->guard_gain;
+}
+
 void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *right,
              float *out_left, float *out_right, float volume, float stages, float gate, float makeup_db)
 {
-    /* Level makeup after speaker protection (the listening-test placement), followed by a
-     * peak-only stage at the same ceiling; it acts only on the rare peaks the makeup lifts over it. */
+    /* Level makeup after speaker protection (the listening-test placement), then finish(). */
     const double makeup_target = amp(isfinite(makeup_db) ? clamp(makeup_db, 0., XPS_MAKEUP_MAX_DB) : 0.);
     const double v = isfinite(volume) ? clamp(volume, 0., 1.) : XPS_VOLUME;
     /* A fractional mask has no stable interpretation (e.g. host automation). */
@@ -296,11 +357,7 @@ void dsp_run(struct dsp *d, uint32_t length, const float *left, const float *rig
         protect(d, y);
         y[0] *= d->makeup;
         y[1] *= d->makeup;
-        double peak = fmax(fabs(y[0]), fabs(y[1]));
-        d->makeup_peak_gain = fmin(fmin(1., CEILING / fmax(1e-30, peak)),
-                                   mix(d->makeup_peak_gain, 1., d->peak_release));
-        for (int c = 0; c < 2; ++c)
-            y[c] = clamp(y[c]*d->makeup_peak_gain, -CEILING, CEILING);
+        finish(d, y);
         if (out_left) out_left[i] = (float)(y[0]*d->gate);
         if (out_right) out_right[i] = (float)(y[1]*d->gate);
     }

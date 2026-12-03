@@ -94,12 +94,15 @@ class DspTests(unittest.TestCase):
         self.assertAlmostEqual(db(rms(lifted) / rms(base[rate:])), 14, delta=.01)
         rng = np.random.default_rng(14)
         loud = np.vstack((rng.uniform(-1, 1, (rate, 2)), tone(63, 0, duration=2), tone(1900, 0, duration=2)))
-        for makeup in (14, 20):
+        for makeup in (14, 20, 30):
             y = run(loud, makeup=makeup)
             self.assertTrue(np.all(np.isfinite(y)))
             self.assertLessEqual(np.max(np.abs(y)), PEAK + 1e-7)
-            self.assertLess(db(rms(y[2 * rate:])), -15)
-        for bad in ('-1', '21', 'nan'):
+            # Sustained guard: full-scale tones stay at or below stock-Linux music level
+            # (-13 dBFS RMS), the 63 Hz tone at the bass guard (-18 dBFS RMS).
+            self.assertLess(db(rms(y[4 * rate:])), -12.5)
+            self.assertLess(db(rms(y[int(2.5 * rate):3 * rate])), -17)
+        for bad in ('-1', '31', 'nan'):
             p = subprocess.run([RENDER, '48000', '.44', '255', bad], input=b'', capture_output=True)
             self.assertEqual(p.returncode, 2)
 

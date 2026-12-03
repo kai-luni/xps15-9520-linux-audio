@@ -3,7 +3,7 @@
 
 <urn:nova:xps9520:dsp> a lv2:Plugin ;
     doap:name "Nova Dell XPS 15 9520 Stereo" ;
-    lv2:minorVersion 3 ; lv2:microVersion 0 ;
+    lv2:minorVersion 4 ; lv2:microVersion 0 ;
     lv2:optionalFeature lv2:hardRTCapable ;
     lv2:port
         [ a lv2:AudioPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
@@ -21,4 +21,4 @@
         [ a lv2:ControlPort, lv2:InputPort ; lv2:index 8 ; lv2:symbol "host_r" ; lv2:name "Host gain R" ;
           lv2:portProperty lv2:connectionOptional ; lv2:minimum -1.0 ; lv2:maximum 1.0 ; lv2:default -1.0 ] ,
         [ a lv2:ControlPort, lv2:InputPort ; lv2:index 9 ; lv2:symbol "makeup" ; lv2:name "Makeup gain (dB)" ;
-          lv2:portProperty lv2:connectionOptional ; lv2:minimum 0.0 ; lv2:maximum 20.0 ; lv2:default 0.0 ] .
+          lv2:portProperty lv2:connectionOptional ; lv2:minimum 0.0 ; lv2:maximum 30.0 ; lv2:default 0.0 ] .
